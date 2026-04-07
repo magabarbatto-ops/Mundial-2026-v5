@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gelatina · Mundial USA-MX 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,600;0,700;0,800;0,900;1,400&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan:   #0891B2;
+    --cyanL:  #E0F2F7;
+    --cyanM:  #BAE6F5;
+    --dark:   #0F172A;
+    --dark2:  #1E293B;
+    --mid:    #334155;
+    --muted:  #64748B;
+    --light:  #F8FAFC;
+    --stripe: #F1F5F9;
+    --div:    #E2E8F0;
+    --white:  #FFFFFF;
+    --red:    #DC2626;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #0a0f1a;
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,15,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(8,145,178,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 52px;
+  }
+  .nav-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .nav-brand span { color: var(--cyan); }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+  }
+  .nav-links a {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all .2s;
+  }
+  .nav-links a:hover { color: var(--cyan); background: rgba(8,145,178,0.1); }
+
+  /* SECTIONS */
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 52px;
+  }
+
+  /* ── SLIDE 1: PORTADA ────────────────────────────────────────────── */
+  #portada {
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+    justify-content: center;
+  }
+  #portada::before {
+    content: '';
+    position: absolute;
+    top: -20%; left: -10%;
+    width: 60%; height: 120%;
+    background: radial-gradient(ellipse at center, rgba(8,145,178,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #portada::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 40%; height: 60%;
+    background: radial-gradient(ellipse at bottom right, rgba(8,145,178,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .portada-accent {
+    position: absolute;
+    left: 0; top: 52px; bottom: 0;
+    width: 5px;
+    background: var(--cyan);
+  }
+  .portada-inner {
+    padding: 80px 80px 80px 100px;
+    position: relative;
+    z-index: 1;
+  }
+  .portada-titulo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(80px, 12vw, 140px);
+    line-height: 0.9;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    animation: fadeUp .8s ease both;
+  }
+  .portada-subtitulo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: clamp(20px, 3vw, 32px);
+    color: var(--cyan);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-top: 12px;
+    animation: fadeUp .8s .1s ease both;
+  }
+  .portada-divider {
+    width: 120px; height: 3px;
+    background: var(--cyan);
+    margin: 32px 0;
+    animation: expandW .6s .3s ease both;
+    transform-origin: left;
+  }
+  .portada-meta {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    animation: fadeUp .8s .3s ease both;
+  }
+  .portada-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+    animation: fadeUp .8s .5s ease both;
+  }
+  .portada-card {
+    background: var(--dark2);
+    border: 1px solid rgba(8,145,178,0.2);
+    border-top: 3px solid var(--cyan);
+    padding: 20px 20px 16px;
+    border-radius: 2px;
+  }
+  .portada-card-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--cyan);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .portada-card-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .portada-version {
+    font-size: 11px;
+    color: rgba(100,116,139,0.6);
+    margin-top: 32px;
+    animation: fadeUp .8s .6s ease both;
+  }
+
+  /* ── SLIDE GENÉRICA ────────────────────────────────────────────────── */
+  .slide-white { background: var(--white); }
+  .slide-light { background: var(--light); }
+  .slide-dark  { background: var(--dark); }
+
+  .slide-header {
+    background: var(--cyan);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .slide-header-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .slide-header-num {
+    font-size: 11px;
+    color: var(--cyanM);
+    font-weight: 500;
+  }
+
+  .slide-content {
+    padding: 40px 40px 32px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(40px, 5vw, 60px);
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--dark);
+    margin-bottom: 28px;
+  }
+  .slide-title.white { color: var(--white); }
+
+  .slide-footer {
+    padding: 10px 40px;
+    background: var(--stripe);
+    border-top: 1px solid var(--div);
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .slide-footer.dark {
+    background: rgba(255,255,255,0.03);
+    border-top-color: rgba(255,255,255,0.06);
+  }
+
+  /* NOTA */
+  .nota {
+    background: var(--cyanL);
+    border: 1px solid #BAE6F5;
+    border-left: 4px solid var(--cyan);
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #0E4863;
+    line-height: 1.55;
+    border-radius: 2px;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  /* FICHAS */
+  .fichas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .ficha {
+    background: var(--light);
+    border: 1px solid var(--div);
+    border-left: 4px solid var(--cyan);
+    padding: 14px 16px;
+  }
+  .ficha-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ficha-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  /* ROLES */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    flex: 1;
+  }
+  .rol-card {
+    background: var(--light);
+    border: 1px solid var(--div);
+    border-top: 4px solid var(--cyan);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .rol-card.dark {
+    background: var(--dark);
+    border-color: rgba(8,145,178,0.3);
+  }
+  .rol-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .rol-nombre {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--dark);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .rol-card.dark .rol-nombre { color: var(--white); }
+  .rol-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+  .rol-card.dark .rol-desc { color: #94A3B8; }
+
+  /* ÍNDICE */
+  .indice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    flex: 1;
+  }
+  .indice-item {
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    border: 1px solid var(--div);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: box-shadow .2s;
+  }
+  .indice-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .indice-num {
+    width: 52px; min-width: 52px;
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-align: center;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .indice-item:first-child .indice-num { background: var(--cyan); }
+  .indice-text {
+    padding: 16px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  /* FORMATOS Y CONTENIDOS */
+  .fc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: 20px;
+    flex: 1;
+  }
+  .fc-col-header {
+    background: var(--dark);
+    color: var(--white);
+    padding: 8px 14px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .fc-col-header.cyan { background: var(--cyan); }
+  .fc-format-item {
+    border: 1px solid var(--div);
+    border-left: 4px solid var(--cyan);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+  .fc-format-title { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 2px; }
+  .fc-format-desc  { font-size: 11px; color: var(--muted); }
+  .fc-sub-header {
+    background: var(--dark);
+    color: var(--cyan);
+    padding: 7px 14px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .fc-sub-header.cyan { background: var(--cyan); color: var(--white); }
+  .fc-idea {
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--dark);
+    border-bottom: 1px solid var(--div);
+  }
+  .fc-idea:nth-child(odd) { background: var(--stripe); }
+
+  /* FLUJO */
+  .flujo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    flex: 1;
+  }
+  .flujo-sec-header {
+    padding: 8px 14px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .flujo-cat-header {
+    background: var(--cyan);
+    color: var(--white);
+    padding: 7px 14px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .flujo-cat-header.dark { background: var(--dark2); color: var(--cyan); }
+  .flujo-item {
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--dark);
+    border-bottom: 1px solid var(--div);
+  }
+  .flujo-item:nth-child(odd) { background: var(--cyanL); }
+  .flujo-item:nth-child(even) { background: var(--white); }
+  .dia-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+    overflow: hidden;
+    border-radius: 1px;
+  }
+  .dia-pill {
+    min-width: 72px;
+    padding: 10px 8px;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+  .dia-pill.c { background: var(--cyan); color: var(--white); }
+  .dia-pill.d { background: var(--dark); color: var(--cyan); }
+  .dia-desc {
+    padding: 10px 14px;
+    font-size: 12px;
+    flex: 1;
+  }
+  .dia-row.hl .dia-desc { background: var(--dark); color: var(--white); }
+  .dia-row:not(.hl) .dia-desc { background: var(--light); color: var(--dark); }
+
+  /* EQUIPAMIENTO */
+  .equip-table { width: 100%; border-collapse: collapse; }
+  .equip-table thead tr { background: var(--cyan); }
+  .equip-table thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .equip-table thead th.right { text-align: center; }
+  .equip-table tbody tr:nth-child(odd)  { background: var(--stripe); }
+  .equip-table tbody tr:nth-child(even) { background: var(--white); }
+  .equip-table tbody td {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--dark);
+    border-bottom: 1px solid var(--div);
+  }
+  .equip-table tbody td.cant {
+    text-align: center;
+    font-weight: 700;
+    color: var(--cyan);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+  }
+  .equip-table tbody td.spec { color: var(--muted); font-size: 12px; }
+  .equip-nota {
+    background: var(--cyanL);
+    border: 1px solid #BAE6F5;
+    padding: 12px 16px;
+    font-size: 11px;
+    color: #0E4863;
+    font-style: italic;
+    margin-top: 14px;
+    border-radius: 2px;
+  }
+
+  /* CRONOGRAMA */
+  .crono-sec {
+    background: var(--dark);
+    color: var(--cyan);
+    padding: 8px 16px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .partidos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .partido-card {
+    background: var(--dark);
+    border-top: 4px solid var(--cyan);
+    padding: 18px 16px;
+  }
+  .partido-num { font-size: 10px; font-weight: 700; color: var(--cyan); margin-bottom: 4px; }
+  .partido-fecha { font-size: 11px; color: #94A3B8; margin-bottom: 8px; }
+  .partido-rival {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .partido-sede { font-size: 12px; color: var(--cyan); }
+  .opciones-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .opcion-card {
+    border: 1px solid var(--div);
+    overflow: hidden;
+  }
+  .opcion-header {
+    padding: 8px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .opcion-header.cyan { background: var(--cyan); color: var(--white); }
+  .opcion-header.dark { background: var(--dark); color: var(--cyan); }
+  .opcion-body {
+    padding: 14px;
+    background: var(--light);
+    font-size: 13px;
+    color: var(--dark);
+    line-height: 2;
+  }
+  .duracion-bar {
+    background: var(--cyanL);
+    border: 1px solid #BAE6F5;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cyan);
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  /* LOGÍSTICA */
+  .logistica-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 0.9fr;
+    gap: 16px;
+    flex: 1;
+  }
+  .log-col-header {
+    background: var(--cyan);
+    color: var(--white);
+    padding: 8px 12px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .log-sub {
+    background: var(--dark);
+    color: var(--cyan);
+    padding: 6px 12px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .log-item {
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--dark);
+    border-bottom: 1px solid var(--div);
+  }
+  .log-item.bold { font-weight: 600; }
+  .log-item:nth-child(odd) { background: var(--stripe); }
+  .log-item:nth-child(even) { background: var(--white); }
+  .log-other-item {
+    background: var(--dark);
+    color: var(--white);
+    padding: 10px 12px;
+    font-size: 12px;
+    margin-bottom: 6px;
+    border-left: 4px solid var(--cyan);
+  }
+  .log-other-item:nth-child(odd) { background: var(--dark2); }
+  .log-nota {
+    font-size: 10px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 8px;
+  }
+
+  /* PRESUPUESTO */
+  .presu-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .presu-card {
+    border: 1px solid var(--div);
+    border-top: 4px solid var(--cyan);
+    padding: 18px 16px;
+    background: var(--light);
+  }
+  .presu-card.hl {
+    background: var(--dark);
+    border-color: rgba(8,145,178,0.4);
+  }
+  .presu-card-nombre {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    text-transform: uppercase;
+    color: var(--dark);
+    letter-spacing: 1px;
+  }
+  .presu-card.hl .presu-card-nombre { color: var(--white); }
+  .presu-card-sub { font-size: 11px; color: var(--cyan); font-weight: 600; margin-top: 2px; }
+  .presu-card-meta { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+  .presu-card.hl .presu-card-meta { color: #94A3B8; }
+  .presu-card-total {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    color: var(--cyan);
+    text-align: right;
+    margin-top: 14px;
+    letter-spacing: -1px;
+  }
+  .presu-table { width: 100%; border-collapse: collapse; }
+  .presu-table thead tr { background: var(--dark); }
+  .presu-table thead th {
+    padding: 9px 14px;
+    text-align: left;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .presu-table thead th.right { text-align: right; }
+  .presu-table tbody tr:nth-child(odd)  { background: var(--stripe); }
+  .presu-table tbody tr:nth-child(even) { background: var(--white); }
+  .presu-table tbody td {
+    padding: 9px 14px;
+    font-size: 12.5px;
+    color: var(--dark);
+    border-bottom: 1px solid var(--div);
+  }
+  .presu-table tbody td.right { text-align: right; }
+  .presu-table tfoot tr { background: var(--cyan); }
+  .presu-table tfoot td {
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .presu-table tfoot td.right { text-align: right; }
+
+  /* CONTACTOS */
+  .contactos-table { width: 100%; border-collapse: collapse; }
+  .contactos-table thead tr { background: var(--cyan); }
+  .contactos-table thead th {
+    padding: 10px 20px;
+    text-align: left;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .contactos-table tbody tr:nth-child(odd)  { background: rgba(255,255,255,0.04); }
+  .contactos-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+  .contactos-table tbody tr { border-left: 4px solid transparent; transition: border-color .2s; }
+  .contactos-table tbody tr:hover { border-left-color: var(--cyan); }
+  .contactos-table tbody td {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--white);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .contactos-table tbody td:first-child { font-weight: 700; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; }
+  .contactos-table tbody td.rol { color: var(--muted); font-size: 12px; }
+  .contactos-table tbody td.con { color: var(--cyan); font-size: 12px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes expandW {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  /* SCROLL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* SEPARATOR */
+  .section-sep {
+    height: 3px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+  }
+
+  @media (max-width: 900px) {
+    .portada-inner { padding: 40px 24px 40px 40px; }
+    .portada-cards { grid-template-columns: 1fr; }
+    .roles-grid, .fichas-grid, .partidos-grid, .opciones-grid, .presu-cards { grid-template-columns: 1fr; }
+    .fc-grid, .flujo-grid, .logistica-grid, .indice-grid { grid-template-columns: 1fr; }
+    .slide-content { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Gelatina <span>·</span> Mundial 2026</div>
+  <div class="nav-links">
+    <a href="#portada">Portada</a>
+    <a href="#descripcion">Proyecto</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#formatos">Formatos</a>
+    <a href="#flujo">Flujo</a>
+    <a href="#equipamiento">Equipamiento</a>
+    <a href="#cronograma">Cronograma</a>
+    <a href="#logistica">Logística</a>
+    <a href="#presupuesto">Presupuesto</a>
+    <a href="#contactos">Contactos</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 1: PORTADA -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="portada" class="slide">
+  <div class="portada-accent"></div>
+  <div class="portada-inner">
+    <div class="portada-titulo">GELATINA</div>
+    <div class="portada-subtitulo">MUNDIAL USA - MX 2026</div>
+    <div class="portada-divider"></div>
+    <div class="portada-meta">
+      DOCUMENTO DE PRODUCCIÓN GENERAL Y EJECUTIVA<br>
+      Versión 4.0 &nbsp;·&nbsp; Borrador para revisión interna<br>
+      Responsable: Maga (Por ahora)
+    </div>
+    <div class="portada-cards">
+      <div class="portada-card">
+        <div class="portada-card-label">Gelatina 1 — Full</div>
+        <div class="portada-card-sub">12 jun – 9 jul 2026 &nbsp;·&nbsp; 28 días<br>Grupos + 16avos + Octavos</div>
+      </div>
+      <div class="portada-card">
+        <div class="portada-card-label">Gelatina 2 — Intermedio</div>
+        <div class="portada-card-sub">14 jun – 4 jul 2026 &nbsp;·&nbsp; 21 días<br>Grupos + 16avos</div>
+      </div>
+      <div class="portada-card">
+        <div class="portada-card-label">Gelatina 3 — Reducido</div>
+        <div class="portada-card-sub">24 jun / 30 jun – 9 jul<br>3er partido + 16avos</div>
+      </div>
+    </div>
+    <div class="portada-version">gelatina.com.ar</div>
+  </div>
+</section>
+<div class="section-sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 2: ÍNDICE -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="indice" class="slide slide-light">
+  <div class="slide-header">
+    <div class="slide-header-title">Contenido del Documento</div>
+    <div class="slide-header-num">Índice</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title reveal">ÍNDICE.</div>
+    <div class="indice-grid reveal">
+      <div class="indice-item"><div class="indice-num">01</div><div class="indice-text">Descripción general del proyecto</div></div>
+      <div class="indice-item"><div class="indice-num">05</div><div class="indice-text">Cronograma de viaje y partidos</div></div>
+      <div class="indice-item"><div class="indice-num">02</div><div class="indice-text">Equipo y roles</div></div>
+      <div class="indice-item"><div class="indice-num">06</div><div class="indice-text">Logística y viáticos</div></div>
+      <div class="indice-item"><div class="indice-num">03</div><div class="indice-text">Formatos y contenidos</div></div>
+      <div class="indice-item"><div class="indice-num">07</div><div class="indice-text">Presupuesto estimado</div></div>
+      <div class="indice-item"><div class="indice-num">03B</div><div class="indice-text">Flujo de trabajo</div></div>
+      <div class="indice-item"><div class="indice-num">08</div><div class="indice-text">Contactos del proyecto</div></div>
+      <div class="indice-item"><div class="indice-num">04</div><div class="indice-text">Equipamiento técnico</div></div>
+    </div>
+  </div>
+  <div class="slide-footer">GELATINA &nbsp;·&nbsp; MUNDIAL USA - MX 2026 &nbsp;·&nbsp; DOCUMENTO DE PRODUCCIÓN</div>
+</section>
+<div class="section-sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 3: DESCRIPCIÓN GENERAL -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="descripcion" class="slide slide-white">
+  <div class="slide-header">
+    <div class="slide-header-title">01 · Descripción General</div>
+    <div class="slide-header-num">01 / 08</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title reveal">DESCRIPCIÓN GENERAL.</div>
+    <div class="fichas-grid reveal">
+      <div class="ficha"><div class="ficha-label">Proyecto</div><div class="ficha-val">Cobertura Argentina · Mundial USA - MX 2026</div></div>
+      <div class="ficha"><div class="ficha-label">Período</div><div class="ficha-val">8 de junio – 10 de julio de 2026 · 31 días</div></div>
+      <div class="ficha"><div class="ficha-label">Partidos</div><div class="ficha-val">Grupos + 16avos + Octavos — hasta 7 partidos</div></div>
+      <div class="ficha"><div class="ficha-label">Sedes</div><div class="ficha-val">Kansas City · Dallas · Miami / Los Angeles · Atlanta</div></div>
+    </div>
+    <div class="nota reveal">
+      La cobertura comienza el 8 de junio: desde el primer día hasta que llega el equipo de Gelatina, la cobertura la realiza un cronista externo (a definir). El equipo de Gelatina llega a Kansas City dos días antes del primer partido de Argentina. A partir de ahí, el seguimiento es fase a fase — el equipo se mueve con la Selección a cada sede hasta donde llegue el torneo. Este armado estima cubrir hasta octavos de final inclusive. Luego de finalizada esa fase también se continuará cubriendo con un cronista externo (a definir).
+    </div>
+  </div>
+  <div class="slide-footer">GELATINA &nbsp;·&nbsp; MUNDIAL USA - MX 2026 &nbsp;·&nbsp; DOCUMENTO DE PRODUCCIÓN</div>
+</section>
+<div class="section-sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 4: EQUIPO Y ROLES -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="equipo" class="slide slide-white">
+  <div class="slide-header">
+    <div class="slide-header-title">02 · Equipo y Roles</div>
+    <div class="slide-header-num">02 / 08</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title reveal">EQUIPO Y ROLES.</div>
+    <div class="roles-grid reveal">
+      <div class="rol-card dark">
+        <div class="rol-label">Conductores</div>
+        <div class="rol-nombre">Marcos Aramburu<br>Octavio Gencarelli<br>Tomás Quintín Palma</div>
+        <div class="rol-desc">Además de conducir, participan en la realización de contenidos y el armado de piezas audiovisuales, desde la conducción hasta el armado de éstas.</div>
+      </div>
+      <div class="rol-card">
+        <div class="rol-label">Coordinador AV / Realizador</div>
+        <div class="rol-nombre">Emilio Guazzaroni</div>
+        <div class="rol-desc">A cargo de la realización integral de piezas audiovisuales. Gestiona los deliverys al equipo en Argentina y el equipamiento y su correcto funcionamiento (junto al productor ejecutivo).</div>
+      </div>
+      <div class="rol-card">
+        <div class="rol-label">Productor Ejecutivo</div>
+        <div class="rol-nombre">Juan Oswald <small style="font-size:13px;font-weight:400;color:var(--muted)">(a confirmar)</small></div>
+        <div class="rol-desc">Coordinación general y logística de todas las actividades en agenda. Coordina el grupo de viaje y gestiona las salidas en vivo con la producción del aire en Argentina.</div>
+      </div>
+    </div>
+    <p class="reveal" style="font-size:11px;color:var(--muted);font-style:italic;margin-top:16px;">La línea de contenidos — deportivos y de color — se define en la etapa de preproducción. El esquema de trabajo diario se ordena en base al cronograma y a la cantidad de contenidos definida.</p>
+  </div>
+  <div class="slide-footer">GELATINA &nbsp;·&nbsp; MUNDIAL USA - MX 2026 &nbsp;·&nbsp; DOCUMENTO DE PRODUCCIÓN</div>
+</section>
+<div class="section-sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 5: FORMATOS Y CONTENIDOS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="formatos" class="slide slide-white">
+  <div class="slide-header">
+    <div class="slide-header-title">03 · Formatos y Contenidos</div>
+    <div class="slide-header-num">03 / 08</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title reveal">FORMATOS Y CONTENIDOS.</div>
+    <div class="fc-grid reveal">
+      <!-- COL IZQ -->
+      <div>
+        <div class="fc-col-header">Formatos</div>
+        <div class="fc-format-item"><div class="fc-format-title">Salidas en programas</div><div class="fc-format-desc">Intervenciones y móviles en vivo desde USA</div></div>
+        <div class="fc-format-item"><div class="fc-format-title">Contenido para redes</div><div class="fc-format-desc">Piezas diarias: Instagram · TikTok · YouTube</div></div>
+        <div class="fc-format-item"><div class="fc-format-title">Vlogs</div><div class="fc-format-desc">Registro del viaje, ciudades y detrás de escena</div></div>
+      </div>
+      <!-- COL DER -->
+      <div>
+        <div class="fc-col-header cyan">Ideas de Contenido</div>
+        <div class="fc-sub-header cyan">Futboleras</div>
+        <div class="fc-idea">— Entrenamientos, partidos y zona mixta — Marcos y Octa</div>
+        <div class="fc-idea">— Banderazos e historias de hinchas — Marcos y Octa</div>
+        <div class="fc-idea">— Encuestas con hinchas — Marcos y Octa</div>
+        <div class="fc-idea">— 6 perfiles de jugadores de la Selección — escritos y locutados por Octa</div>
+        <div class="fc-idea">— Videos sobre selecciones rivales en fase de grupos — Octa</div>
+        <div class="fc-sub-header" style="margin-top:6px;">De Color</div>
+        <div class="fc-idea">— Marcos y Quintín van a bailar country</div>
+        <div class="fc-idea">— Marcos y Quintín en un centro de instrucción de tiro</div>
+        <div class="fc-idea">— Marcos y Quintín en una hamburguesería típica americana</div>
+        <div class="fc-idea">— Quintín vs. hinchas de otros países — quién toma cerveza más rápido</div>
+        <div class="fc-idea">— Marcos y Quintín se infiltran 24hs con un grupo de amigos del Mundial</div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);font-style:italic;margin-top:12px;" class="reveal">Ideas en desarrollo — se invita al equipo a sumar propuestas.</p>
+  </div>
+  <div class="slide-footer">GELATINA &nbsp;·&nbsp; MUNDIAL USA - MX 2026 &nbsp;·&nbsp; DOCUMENTO DE PRODUCCIÓN</div>
+</section>
+<div class="section-sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 6: FLUJO DE TRABAJO -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="flujo" class="slide slide-white">
+  <div class="slide-header">
+    <div class="slide-header-title">03B · Flujo de Trabajo</div>
+    <div class="slide-header-num">03B / 08</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title reveal">FLUJO DE TRABAJO.</div>
+    <div class="flujo-grid reveal">
+      <!-- PREPRODUCCIÓN -->
+      <div>
+        <div class="flujo-sec-header" style="background:var(--dark);color:var(--white);">Preproducción</div>
+        <div class="flujo-cat-header">Contenidos</div>
+        <div class="flujo-item">— Entrevistados y notas de color</div>
+        <div class="flujo-item">— Coordinar salidas en vivo con Argentina</div>
+        <div class="flujo-item">— Planificación por sede y fecha</div>
+        <div class="flujo-cat-header dark" style="margin-top:6px;">Logística</div>
+        <div class="flujo-item" style="background:var(--white);">— Traslados y búsqueda de locaciones</div>
+        <div class="flujo-item" style="background:var(--stripe);">— Entradas, permisos y acreditaciones</div>
+        <div class="flujo-item" style="background:var(--white);">— Chequeo de conectividad y equipos</div>
+        <div class="flujo-cat-header dark" style="margin-top:6px;">Producción / Cierre</div>
+        <div class="flujo-item" style="background:var(--white);">— Coordinación de rodajes del día</div>
+        <div class="flujo-item" style="background:var(--stripe);">— Materiales asegurados: tarjetas + discos</div>
+        <div class="flujo-item" style="background:var(--white);">— Cantidad de piezas listas para publicar</div>
+      </div>
+      <!-- DÍA DEL PARTIDO -->
+      <div>
+        <div class="flujo-sec-header" style="background:var(--cyan);color:var(--white);">Día del Partido</div>
+        <div class="dia-row hl">
+          <div class="dia-pill c">AM</div>
+          <div class="dia-desc">Reconocimiento del estadio y punto de conexión</div>
+        </div>
+        <div class="dia-row">
+          <div class="dia-pill d">AM</div>
+          <div class="dia-desc">Grabación previa: ciudad, ambiente y notas de color</div>
+        </div>
+        <div class="dia-row hl">
+          <div class="dia-pill c">−2 HS</div>
+          <div class="dia-desc">Llegada al estadio · acreditación y ubicación</div>
+        </div>
+        <div class="dia-row">
+          <div class="dia-pill d">−1 HS</div>
+          <div class="dia-desc">Previa en vivo — coordinación con Argentina</div>
+        </div>
+        <div class="dia-row hl">
+          <div class="dia-pill c">DURANTE</div>
+          <div class="dia-desc">Cobertura en tribuna: reacciones y ambiente</div>
+        </div>
+        <div class="dia-row">
+          <div class="dia-pill d">POST</div>
+          <div class="dia-desc">Edición y publicación nocturna</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">GELATINA &nbsp;·&nbsp; MUNDIAL USA - MX 2026 &nbsp;·&nbsp; DOCUMENTO DE PRODUCCIÓN</div>
+</section>
+<div class="section-sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 7: EQUIPAMIENTO TÉCNICO -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="equipamiento" class="slide slide-white">
+  <div class="slide-header">
+    <div class="slide-header-title">04 · Equipamiento Técnico</div>
+    <div class="slide-header-num">04 / 08</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title reveal">EQUIPAMIENTO TÉCNICO.</div>
+    <div class="reveal">
+      <table class="equip-table">
+        <thead>
+          <tr>
+            <th>Ítem</th>
+            <th class="right">Cant.</th>
+            <th>Especificaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Cámara Sony FX3</td><td class="cant">×1</td><td class="spec">Cámara principal de cobertura</td></tr>
+          <tr><td>Lentes Sony G Master</td><td class="cant">×2</td><td class="spec">Zoom y fijo — variedad de tomas</td></tr>
+          <tr><td>Trípode</td><td class="cant">×1</td><td class="spec">Exteriores y coberturas en estadio</td></tr>
+          <tr><td>Micrófonos</td><td class="cant">×3</td><td class="spec">Solapa (×2) + boom/reportero (×1)</td></tr>
+          <tr><td>Tarjetas de memoria</td><td class="cant">×6</td><td class="spec">Alta velocidad — grabación continua</td></tr>
+          <tr><td>Laptop de edición</td><td class="cant">×1</td><td class="spec">Edición y exportación en campo</td></tr>
+          <tr><td>Chips de conectividad</td><td class="cant">×1</td><td class="spec">Datos móviles USA (a definir operador)</td></tr>
+          <tr><td>Discos rígidos 2T y 4T</td><td class="cant">×4</td><td class="spec">Guardado y backup de materiales</td></tr>
+        </tbody>
+      </table>
+      <div class="equip-nota">El Realizador es responsable del inventario. Backup diario de todo el material. Sin formateo de tarjetas hasta confirmar copia.</div>
+    </div>
+  </div>
+  <div class="slide-footer">GELATINA &nbsp;·&nbsp; MUNDIAL USA - MX 2026 &nbsp;·&nbsp; DOCUMENTO DE PRODUCCIÓN</div>
+</section>
+<div class="section-sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 8: CRONOGRAMA -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="cronograma" class="slide slide-white">
+  <div class="slide-header">
+    <div class="slide-header-title">05 · Cronograma de Viaje y Partidos</div>
+    <div class="slide-header-num">05 / 08</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title reveal">CRONOGRAMA.</div>
+    <div class="reveal">
+      <div class="crono-sec">Fase de Grupos &nbsp;·&nbsp; Partidos Confirmados</div>
+      <div class="partidos-grid">
+        <div class="partido-card">
+          <div class="partido-num">01</div>
+          <div class="partido-fecha">16 JUN · 22HS</div>
+          <div class="partido-rival">Argentina vs Argelia</div>
+          <div class="partido-sede">Kansas City</div>
+        </div>
+        <div class="partido-card">
+          <div class="partido-num">02</div>
+          <div class="partido-fecha">22 JUN · 14HS</div>
+          <div class="partido-rival">Argentina vs Austria</div>
+          <div class="partido-sede">Dallas / Arlington</div>
+        </div>
+        <div class="partido-card">
+          <div class="partido-num">03</div>
+          <div class="partido-fecha">27 JUN · 23HS</div>
+          <div class="partido-rival">Argentina vs Jordania</div>
+          <div class="partido-sede">Dallas / Arlington</div>
+        </div>
+      </div>
+      <div class="crono-sec">Dieciseisavos &nbsp;·&nbsp; Según Clasificación</div>
+      <div class="opciones-grid">
+        <div class="opcion-card">
+          <div class="opcion-header cyan">Opción A &nbsp;·&nbsp; Sale 1° del Grupo</div>
+          <div class="opcion-body">
+            3 JUL &nbsp;·&nbsp; Miami<br>
+            7 JUL &nbsp;·&nbsp; Atlanta<br>
+            BUE → Kansas → Dallas → Miami → Atlanta → BUE
+          </div>
+        </div>
+        <div class="opcion-card">
+          <div class="opcion-header dark">Opción B &nbsp;·&nbsp; Sale 2° del Grupo</div>
+          <div class="opcion-body">
+            2 JUL · 19HS &nbsp;·&nbsp; Los Angeles<br>
+            6 JUL · 16HS &nbsp;·&nbsp; Dallas<br>
+            BUE → Kansas → Dallas → LA → Dallas → BUE
+          </div>
+        </div>
+      </div>
+      <div class="duracion-bar">DURACIÓN ESTIMADA: 8 de junio al 10 de julio 2026 &nbsp;·&nbsp; 31 DÍAS</div>
+    </div>
+  </div>
+  <div class="slide-footer">GELATINA &nbsp;·&nbsp; MUNDIAL USA - MX 2026 &nbsp;·&nbsp; DOCUMENTO DE PRODUCCIÓN</div>
+</section>
+<div class="section-sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 9: LOGÍSTICA Y VIÁTICOS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="logistica" class="slide slide-white">
+  <div class="slide-header">
+    <div class="slide-header-title">06 · Logística y Viáticos</div>
+    <div class="slide-header-num">06 / 08</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title reveal">LOGÍSTICA Y VIÁTICOS.</div>
+    <div class="logistica-grid reveal">
+      <!-- VUELOS -->
+      <div>
+        <div class="log-col-header">Vuelos</div>
+        <div class="log-sub">Salida</div>
+        <div class="log-item bold">BUE → Kansas City</div>
+        <div class="log-item">13-14 de junio · 5 pax</div>
+        <div class="log-item bold">Vuelos internacionales</div>
+        <div class="log-item">+ internos entre sedes (4 aprox.)</div>
+        <div class="log-sub" style="margin-top:8px;">Regreso</div>
+        <div class="log-item bold">Kansas City → BUE</div>
+        <div class="log-item">9-10 de julio · 5 pax</div>
+        <div class="log-item">Vuelo internacional de vuelta</div>
+      </div>
+      <!-- HOSPEDAJE -->
+      <div>
+        <div class="log-col-header">Hospedaje</div>
+        <div class="log-sub">Opción A</div>
+        <div class="log-item">— Kansas City: 13-14 al 17 jun</div>
+        <div class="log-item">— Dallas/Arlington: 17-28 jun</div>
+        <div class="log-item">— Miami: 28 jun-4 jul</div>
+        <div class="log-item">— Atlanta: 4-8 jul</div>
+        <div class="log-item">— Kansas City: regreso ~8-9 jul</div>
+        <div class="log-sub" style="margin-top:6px;">Opción B</div>
+        <div class="log-item" style="background:var(--white);">— Kansas City: 13-14 al 17 jun</div>
+        <div class="log-item" style="background:var(--stripe);">— Dallas: 17-28 jun</div>
+        <div class="log-item" style="background:var(--white);">— Los Angeles: 28 jun-3 jul</div>
+        <div class="log-item" style="background:var(--stripe);">— Dallas: 3-7 jul</div>
+        <div class="log-item" style="background:var(--white);">— Kansas City: 8-9 jul</div>
+        <div class="log-nota">(*) Hotel o Airbnb · 5 personas · habitaciones compartidas</div>
+      </div>
+      <!-- OTROS -->
+      <div>
+        <div class="log-col-header">Otros</div>
+        <div class="log-other-item">Comidas: per diem diario × pax</div>
+        <div class="log-other-item">Transporte local: uber / trenes</div>
+        <div class="log-other-item">Conectividad: chips USA</div>
+        <div class="log-other-item">Seguros: viaje + equipamiento</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">GELATINA &nbsp;·&nbsp; MUNDIAL USA - MX 2026 &nbsp;·&nbsp; DOCUMENTO DE PRODUCCIÓN</div>
+</section>
+<div class="section-sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 10: PRESUPUESTO -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="presupuesto" class="slide slide-white">
+  <div class="slide-header">
+    <div class="slide-header-title">07 · Presupuesto Estimado</div>
+    <div class="slide-header-num">07 / 08</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title reveal">PRESUPUESTO.</div>
+    <div class="nota reveal">
+      Sin honorarios del equipo — hay que acordar si quedan en el mismo monto que su honorario mensual o tienen alguna variable, y hay que sumar el de Juan Oswald. Respecto del primer presupuesto se redujeron los días en todas las opciones y se trabajó con diferentes esquemas: cobertura de menos etapas o bien división del equipo para cubrir hasta octavos de final.
+    </div>
+    <div class="presu-cards reveal">
+      <div class="presu-card hl">
+        <div class="presu-card-nombre">Gelatina 1</div>
+        <div class="presu-card-sub">Full</div>
+        <div class="presu-card-meta">12 jun – 9 jul 2026 · 28 días<br>Grupos + 16avos + Octavos</div>
+        <div class="presu-card-total">$73.793</div>
+      </div>
+      <div class="presu-card">
+        <div class="presu-card-nombre">Gelatina 2</div>
+        <div class="presu-card-sub">Intermedio</div>
+        <div class="presu-card-meta">14 jun – 4 jul 2026 · 21 días<br>Grupos + 16avos</div>
+        <div class="presu-card-total">$54.494</div>
+      </div>
+      <div class="presu-card">
+        <div class="presu-card-nombre">Gelatina 3</div>
+        <div class="presu-card-sub">Reducido</div>
+        <div class="presu-card-meta">24 jun (4 pax) / 30 jun (3 pax) – 9 jul<br>3er partido + 16avos</div>
+        <div class="presu-card-total">$47.085</div>
+      </div>
+    </div>
+    <div class="reveal" style="margin-bottom:16px;">
+      <a href="https://docs.google.com/spreadsheets/d/1JecEq_5ziq_dlBzWE79xjsWoAp0VF48R/edit?usp=sharing&ouid=102995599581858755675&rtpof=true&sd=true" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:var(--cyan);color:var(--white);text-decoration:none;padding:11px 20px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;border-radius:2px;transition:background .2s;" onmouseover="this.style.background='#0770A0'" onmouseout="this.style.background='var(--cyan)'">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Presupuestos Desglosados
+      </a>
+    </div>
+    <div class="reveal">
+      <table class="presu-table">
+        <thead>
+          <tr>
+            <th>Rubro</th>
+            <th class="right">Gelatina 1</th>
+            <th class="right">Gelatina 2</th>
+            <th class="right">Gelatina 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Vuelos y traslados</td><td class="right">$21.800</td><td class="right">$13.750</td><td class="right">$12.550</td></tr>
+          <tr><td>Hospedaje</td><td class="right">$20.100</td><td class="right">$14.700</td><td class="right">$13.400</td></tr>
+          <tr><td>Viáticos y comidas</td><td class="right">$10.800</td><td class="right">$8.175</td><td class="right">$8.060</td></tr>
+          <tr><td>Entradas</td><td class="right">$0 (Prensa)</td><td class="right">$0 (Prensa)</td><td class="right">$0 (Prensa)</td></tr>
+          <tr><td>Transporte local</td><td class="right">$2.760</td><td class="right">$1.990</td><td class="right">$1.960</td></tr>
+          <tr><td>Equipamiento</td><td class="right">$2.800</td><td class="right">$2.100</td><td class="right">$3.100</td></tr>
+          <tr><td>Conectividad</td><td class="right">$5.710</td><td class="right">$5.710</td><td class="right">$620</td></tr>
+          <tr><td>Seguros</td><td class="right">$1.215</td><td class="right">$1.215</td><td class="right">$1.215</td></tr>
+          <tr><td>Visas</td><td class="right">$1.900</td><td class="right">$1.900</td><td class="right">$1.900</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>TOTAL (c/ 10% imprevistos)</td>
+            <td class="right">$73.793</td>
+            <td class="right">$54.494</td>
+            <td class="right">$47.085</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+  <div class="slide-footer">GELATINA &nbsp;·&nbsp; MUNDIAL USA - MX 2026 &nbsp;·&nbsp; DOCUMENTO DE PRODUCCIÓN</div>
+</section>
+<div class="section-sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SLIDE 11: CONTACTOS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="contactos" class="slide slide-dark">
+  <div class="slide-header">
+    <div class="slide-header-title">08 · Contactos del Proyecto</div>
+    <div class="slide-header-num">08 / 08</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title white reveal">CONTACTOS.</div>
+    <div class="reveal">
+      <table class="contactos-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Rol</th>
+            <th>Contacto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Juan Oswald</td><td class="rol">Productor Ejecutivo (a confirmar)</td><td class="con">—</td></tr>
+          <tr><td>Emilio Guazzaroni</td><td class="rol">Realizador / Coordinador AV</td><td class="con">—</td></tr>
+          <tr><td>Marcos Aramburu</td><td class="rol">Conductor</td><td class="con">—</td></tr>
+          <tr><td>Octavio Gencarelli</td><td class="rol">Conductor</td><td class="con">—</td></tr>
+          <tr><td>Tomás Quintín Palma</td><td class="rol">Conductor</td><td class="con">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-top:32px;" class="reveal">Consultas Generales</p>
+  </div>
+  <div class="slide-footer dark">GELATINA &nbsp;·&nbsp; MUNDIAL USA - MX 2026 &nbsp;·&nbsp; DOCUMENTO DE PRODUCCIÓN</div>
+</section>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#'+current ? 'var(--cyan)' : '';
+    });
+  });
+</script>
+</body>
+</html>
